@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    overflow: hidden;
+
+    @apply bg-slate-100;
+}

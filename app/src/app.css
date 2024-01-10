@@ -2,7 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+
+@layer base {
+    :root {
+        --color-text-base: 194, 202, 209;
+        --color-text-muted: 136, 136, 142;
+        --color-text-inverted: 130, 118, 201;
+
+        --color-fill: 25, 26, 35;
+        --color-neutral: 34, 35, 46;
+        --color-muted: 30, 31, 41;
+
+        --color-button-accent: 23, 134, 253;
+        --color-button-accent-hover: 46, 46, 65;
+        --color-button-muted: #6366f1;
+
+        --color-border-access: 130, 118, 201;
+    }
+}
+
 :root {
     overflow: hidden;
-    @apply bg-white dark:bg-gray-900;
+
+   /*  @apply bg-skin-fill; */
+
+   @apply p-4
+}
+
+input {
+    @apply border px-2
+}
+
+
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
 }

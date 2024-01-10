@@ -1,8 +1,9 @@
-import { workspaces } from '$lib/workspace';
+import { guard } from '$lib/api';
 import type { PageLoad } from './$types';
 
 export const load = (async () => {
-    return {
-        workspaces: workspaces()
-    };
+
+    const user = await guard();
+
+    return {};
 }) satisfies PageLoad;

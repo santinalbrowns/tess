@@ -8,6 +8,12 @@ declare global {
 		// interface Platform {}
 	}
 
+    interface Team {
+        id: string;
+        name: string;
+        user: string;
+    }
+
 	interface Room {
 		id: string;
 		participants: Array<Participant>;

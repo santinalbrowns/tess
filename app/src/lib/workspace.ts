@@ -74,7 +74,7 @@ export const get = async (id: string) => {
         const data: any = response.data;
 
 
-        return data as User;
+        return data as Workspace;
 
     } catch (error) {
         throw redirect(303, '/signin');

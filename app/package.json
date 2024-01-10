@@ -38,11 +38,13 @@
 		"@felte/reporter-dom": "^1.1.5",
 		"@felte/validator-yup": "^1.0.11",
 		"@tauri-apps/api": "^1.2.0",
+		"boxicons": "^2.1.4",
 		"felte": "^1.2.7",
 		"material-symbols": "^0.5.5",
 		"peerjs": "^1.4.7",
 		"svelte-dnd-action": "^0.9.22",
 		"tippy.js": "^6.3.7",
+		"webrtc-adapter": "^8.2.3",
 		"yup": "^0.32.11"
 	}
 }

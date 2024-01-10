@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String       @id @default(cuid())
+  username  String?
+  email     String    @unique
+  password  String
+  color     String
+  createdAt DateTime  @default(now())
+  workers Worker[]
+}
+
+model Worker {
+  id        String      @id @default(cuid())
+  user User @relation(fields: [userId], references: [id])
+  userId String
+  cluster   Cluster  @relation(fields: [clusterId], references: [id])
+  clusterId String
+  joinedAt  DateTime @default(now())
+  role      String
+}
+
+model Cluster {
+  id        String      @id @default(cuid())
+  name      String
+  color     String
+  createdAt DateTime @default(now())
+  workers   Worker[]
+}

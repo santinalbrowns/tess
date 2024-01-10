@@ -97,8 +97,8 @@
 	
 </script>
 
-<!-- <Sidebar projects={tree} /> -->
+<Sidebar projects={tree} />
 
-<main> <!-- ml-72 -->
+<main class="ml-72"> <!-- ml-72 -->
 	<slot />
 </main>

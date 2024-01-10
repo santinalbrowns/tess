@@ -20,7 +20,7 @@
       "http": {
         "all": false,
         "request": true,
-        "scope": ["http://localhost:5000/*", "http://localhost:443/*"]
+        "scope": ["http://localhost:6503/*"]
       },
       "dialog": {
         "all": false,
@@ -76,7 +76,9 @@
         "height": 600,
         "resizable": true,
         "title": "Hive",
-        "width": 800
+        "width": 800,
+        "hiddenTitle": true,
+        "titleBarStyle": "Overlay"
       }
     ]
   }

@@ -3,8 +3,9 @@
 	import { validateSchema } from '@felte/validator-yup';
 	import * as yup from 'yup';
 	import reporter from '@felte/reporter-dom';
-	import { login } from '$lib/auth';
-	import { goto } from '$app/navigation';
+	import { signup } from '$lib/api';
+
+    let errorMsg: any = undefined;
 
 	const schema = yup.object({
 		email: yup.string().email().required(),
@@ -13,51 +14,38 @@
 
 	const { form } = createForm<yup.InferType<typeof schema>>({
 		extend: reporter(),
-		onSubmit: async (values, context) => {
-			try {
-				const auth = await login(values.email, values.password);
+		onSubmit: async ({email, password}) => {
 
-				if (auth) {
-					goto('/', { replaceState: true });
-				}
-			} catch (error) {
-				console.log(error);
-			}
-		}
-		//validate: (values) => validateSchema(schema)(values)
+            await signup(email, password);
+
+        },
+        onError: (error) => {
+            console.log("FRONT: ", error);
+
+            errorMsg = error;
+        },
+		validate: (values) => validateSchema(schema)(values)
 	});
 </script>
 
-<form use:form class="p-16 space-y-3">
-	<input
-		type="email"
-		name="email"
-		value="santinal@gmail.com"
-		id="email"
-		aria-describedby="email-validation"
-		placeholder="Email"
-	/>
-	<div id="email-validation" data-felte-reporter-dom-for="email" aria-live="polite" />
+{#if !errorMsg}
+    <span>{errorMsg}</span>
+{/if}
 
-	<input
-		type="password"
-		name="password"
-		value="pass1234"
-		id="password"
-		aria-describedby="email-validation"
-		placeholder="Passowrd"
-	/>
-	<div id="password-validation" data-felte-reporter-dom-for="password" aria-live="polite" />
+<form use:form>
+	<div class="">
+		<label for="email">Email</label>
+		<input type="email" aria-describedby="email-validation" name="email" value="asantikuseka@gmail.com" id="email" placeholder="enter email..." />
+        <div id="email-validation" data-felte-reporter-dom-for="email" aria-live="polite" />
+	</div>
 
-	<button class="p-2 bg-blue-500 text-white">Submint</button>
+	<div class="">
+		<label for="password">Password</label>
+		<input type="password" name="password" id="password" value="pass1234" placeholder="enter password..." />
+        <div id="email-validation" data-felte-reporter-dom-for="password" aria-live="polite" />
+	</div>
+
+	<button>Sign In</button>
+
+    <a href="/signup">Sign up</a>
 </form>
-
-<style lang="postcss">
-	/* .material-symbols-rounded {
-		font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 48;
-	}
- */
-	input {
-		@apply dark:bg-gray-800 dark:border-gray-600 h-10 px-4 text-gray-600;
-	}
-</style>
