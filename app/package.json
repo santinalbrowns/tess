@@ -40,6 +40,7 @@
 		"@tauri-apps/api": "^1.2.0",
 		"boxicons": "^2.1.4",
 		"felte": "^1.2.7",
+		"honeycomb-grid": "^4.1.4",
 		"material-symbols": "^0.5.5",
 		"peerjs": "^1.4.7",
 		"svelte-dnd-action": "^0.9.22",

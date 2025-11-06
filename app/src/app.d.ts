@@ -1,12 +1,15 @@
 // See https://kit.svelte.dev/docs/types#app
+
+import type { Hex } from "honeycomb-grid";
+
 // for information about these interfaces
 declare global {
-	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface Platform {}
-	}
+    namespace App {
+        // interface Error {}
+        // interface Locals {}
+        // interface PageData {}
+        // interface Platform {}
+    }
 
     interface Team {
         id: string;
@@ -14,42 +17,44 @@ declare global {
         user: string;
     }
 
-	interface Room {
-		id: string;
-		participants: Array<Participant>;
-	}
+    interface Room {
+        id: string;
+        participants: Array<Participant>;
+    }
 
-	interface Box {
-		width: number;
-		height: number;
-		top: number;
-		left: number
-	}
+    interface Box {
+        width: number;
+        height: number;
+        top: number;
+        left: number
+    }
 
-	interface Comb {
-		id: string;
+    interface Comb {
+        id: string;
         label?: string;
         user: ObjectId,
         peer: string
     }
 
     interface Cell {
-		id: string;
+        id: string;
         user: User,
-        comb: Comb,
+        pod: Pod,
         row: number;
         column: number;
+        host: boolean;
     }
 
-	interface User {
-		id: string;
-        username: string;
+    interface User {
+        id: string;
+        firstname: string;
+        lastname: string;
         email: string;
         color: string;
     }
 
     interface Workspace {
-		id: string;
+        id: string;
         name: string;
         color: string;
     }
@@ -70,14 +75,14 @@ declare global {
     type PageType = "tasks";
 
     interface Member {
-		id: string;
+        id: string;
         user: ObjectId;
         workspace: ObjectId;
         role: string;
     }
 
-	interface ClientEventMessage<T = any> {
-		token?: string;
+    interface ClientEventMessage<T = any> {
+        token?: string;
         action: ClientEventAction;
         data: T;
     }
@@ -92,7 +97,12 @@ declare global {
         name: string;
     }
 
-	type ClientEventAction = "join" | "host" | "leave" | "collaborate";
+    interface Pod {
+        id: string;
+    }
+
+
+    type ClientEventAction = "join" | "host" | "leave" | "collaborate";
     type ServerEventAction = "joined" | "error" | "status" | "left" | "comb-joined" | "comb-left";
 }
 

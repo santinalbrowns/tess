@@ -21,8 +21,8 @@
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^7.0.2",
+    "uWebSockets.js": "uNetworking/uWebSockets.js#v20.34.0",
     "uuid": "^9.0.0",
-    "uWebSockets.js": "uNetworking/uWebSockets.js#v20.31.0",
     "yup": "^1.0.2"
   }
 }

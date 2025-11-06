@@ -18,6 +18,7 @@ model User {
   color     String
   createdAt DateTime  @default(now())
   workers Worker[]
+  invites Invite[]
 }
 
 model Worker {
@@ -36,4 +37,15 @@ model Cluster {
   color     String
   createdAt DateTime @default(now())
   workers   Worker[]
+  invites Invite[]
+}
+
+model Invite {
+  id String @id @default(cuid())
+  user User @relation(fields: [userId], references: [id])
+  userId String
+  cluster   Cluster  @relation(fields: [clusterId], references: [id])
+  clusterId String
+  status String
+  role      String
 }

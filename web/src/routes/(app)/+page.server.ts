@@ -15,7 +15,7 @@ export const load = (async ({ fetch, cookies }) => {
             },
         });
 
-        const clusters = response.json();
+        const clusters = await response.json();
 
         return { clusters }
 

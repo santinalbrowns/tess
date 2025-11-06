@@ -2,7 +2,7 @@ import { App, DEDICATED_COMPRESSOR_3KB, WebSocket } from "uWebSockets.js";
 import { v4 as uuidv4 } from 'uuid';
 import { signin, signup } from "./controlers/auth";
 import Auth from "./auth";
-import { createCluster, getClusters } from "./controlers/cluster";
+import { createCluster, getClusters, inviteWorker, joinWorker } from "./controlers/cluster";
 
 
 var connections: { id: string; username?: string }[] = [];
@@ -33,6 +33,8 @@ app.post("/signin", signin);
 app.post('/cluster', createCluster);
 app.get('/cluster', getClusters);
 
+app.post('/join', joinWorker);
+app.post('/invite', inviteWorker);
 
 app.get('/test', async (res, req) => {
 

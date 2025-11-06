@@ -5,7 +5,7 @@ import * as bcrypt from 'bcrypt';
 import { V4 as paseto } from "paseto";
 
 export enum Role {
-    ADMIN = "admin"
+    OWNER = "owner"
 }
 
 class Auth {

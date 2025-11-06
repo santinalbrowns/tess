@@ -30,7 +30,7 @@
   });
 </script>
 
-<aside class="sidebar">
+<!-- <aside class="sidebar">
   <nav>
     <menu>
       <a href="/">
@@ -61,7 +61,7 @@
       </a>
     </menu>
   </nav>
-</aside>
+</aside> -->
 
 <slot />
 

@@ -14,6 +14,7 @@ const helper = {
         });
     },
     
+    
     verify: (token: string) => {
         try {
             const payload = jwt.verify(token, publicKey);
